@@ -1,0 +1,4 @@
+{% extends "accounts/base.html" %}{% block title %}Login{% endblock %}{% block content %}
+<div class="panel" style="max-width:480px;margin:20px auto"><div class="eyebrow">Welcome back</div><h1>Login to your account</h1><p class="muted">Access your Smart Internship workspace.</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}<label>Username</label>{{ form.username }}{{ form.username.errors }}<label>Password</label>{{ form.password }}{{ form.password.errors }}<button class="btn">Login</button></form>
+<p class="muted">New student? <a href="{% url 'register' %}">Create an account</a></p></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "accounts/base.html" %}{% block title %}Admin Dashboard{% endblock %}{% block content %}
+<div class="eyebrow">Admin workspace</div><h1>Hello, {{ user.first_name|default:user.username }} 👋</h1><p class="muted">Manage users and monitor internship applications.</p>
+<div class="grid"><div class="card"><div class="eyebrow">Administration</div><h3>User Controls</h3><p>Manage user accounts and assign roles through Django administration.</p><a class="btn" href="/admin/accounts/customuser/">Manage users</a></div>
+<div class="card"><div class="eyebrow">Applications</div><h3>{{ all_count|default:0 }} Internship Requests</h3><p>View and manage all internship requests.</p><a class="btn btn-light" href="{% url 'internship_requests' %}">View all requests</a></div>
+<div class="card"><div class="eyebrow">Your information</div><h3>My Profile</h3><p>View your account and assigned role.</p><a class="btn btn-light" href="{% url 'profile' %}">View profile</a></div></div>{% endblock %}

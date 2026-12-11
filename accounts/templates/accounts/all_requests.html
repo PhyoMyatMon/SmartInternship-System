@@ -1,0 +1,7 @@
+{% extends "accounts/base.html" %}{% block title %}Internship Requests{% endblock %}{% block content %}
+<div class="eyebrow">Applications</div><h1>Internship Requests</h1><p class="muted">Review student applications and record a decision.</p>
+<div class="panel" style="padding:0;overflow:auto"><table><thead><tr><th>Company</th><th>Position</th><th>Student</th><th>Status</th><th>Submitted</th><th>Review</th></tr></thead><tbody>
+{% for item in internship_requests %}<tr><td>{{ item.company_name }}</td><td>{{ item.position }}</td><td>{{ item.student.username }}</td><td><span class="status {{ item.status }}">{{ item.status }}</span></td><td>{{ item.submitted_at|date:"M d, Y" }}</td><td>
+{% if item.status == "Pending" %}<div class="actions"><form method="post" action="{% url 'review_request' item.id 'approve' %}">{% csrf_token %}<button class="btn btn-success">Approve</button></form><form method="post" action="{% url 'review_request' item.id 'reject' %}">{% csrf_token %}<button class="btn btn-danger">Reject</button></form></div>{% else %}{{ item.reviewed_by.username|default:"Reviewed" }}{% endif %}
+</td></tr>{% empty %}<tr><td colspan="6">No internship requests have been submitted.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

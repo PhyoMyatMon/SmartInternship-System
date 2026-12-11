@@ -1,0 +1,4 @@
+{% extends "accounts/base.html" %}{% block title %}My Profile{% endblock %}{% block content %}
+<div class="panel" style="max-width:700px"><div class="eyebrow">Account information</div><h1>My Profile</h1>
+<p><strong>Username:</strong> {{ user.username }}</p><p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p><p><strong>Student ID:</strong> {{ user.student_id|default:"Not provided" }}</p><p><strong>Faculty:</strong> {{ user.faculty|default:"Not provided" }}</p>
+<p><strong>Role:</strong>{% if user.is_superuser %} Admin{% else %}{% for group in user.groups.all %} {{ group.name }}{% empty %} No role assigned{% endfor %}{% endif %}</p><a class="btn btn-light" href="{% url 'dashboard' %}">Back to dashboard</a></div>{% endblock %}

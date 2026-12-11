@@ -1,0 +1,5 @@
+{% extends "accounts/base.html" %}{% block title %}Student Dashboard{% endblock %}{% block content %}
+<div class="eyebrow">Student workspace</div><h1>Hello, {{ user.first_name|default:user.username }} 👋</h1><p class="muted">Welcome to your Smart Internship Management System.</p>
+<div class="grid"><div class="card"><div class="eyebrow">My applications</div><h3>My Requests</h3><p>Submit an internship application and follow its review status.</p><a class="btn" href="{% url 'internship_requests' %}">View my requests</a></div>
+<div class="card"><div class="eyebrow">Get started</div><h3>New Application</h3><p>Send your internship request to the lecturer for review.</p><a class="btn btn-light" href="{% url 'create_request' %}">Create request</a></div>
+<div class="card"><div class="eyebrow">Your information</div><h3>My Profile</h3><p>View your account and assigned role information.</p><a class="btn btn-light" href="{% url 'profile' %}">View profile</a></div></div>{% endblock %}

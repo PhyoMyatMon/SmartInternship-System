@@ -1,0 +1,5 @@
+{% extends "accounts/base.html" %}{% block title %}My Requests{% endblock %}{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap"><div><div class="eyebrow">Applications</div><h1>My Internship Requests</h1><p class="muted">Track your applications and review decisions.</p></div><a class="btn" href="{% url 'create_request' %}">+ New Request</a></div>
+<div class="panel" style="padding:0;overflow:auto"><table><thead><tr><th>Company</th><th>Position</th><th>Status</th><th>Submitted</th></tr></thead><tbody>
+{% for item in internship_requests %}<tr><td>{{ item.company_name }}</td><td>{{ item.position }}</td><td><span class="status {{ item.status }}">{{ item.status }}</span></td><td>{{ item.submitted_at|date:"M d, Y" }}</td></tr>{% empty %}<tr><td colspan="4">You haven't submitted any internship requests yet.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

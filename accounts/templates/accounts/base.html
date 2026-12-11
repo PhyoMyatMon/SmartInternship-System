@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Smart Internship{% endblock %}</title>
+<style>
+:root{--navy:#142b50;--teal:#087f8c;--bg:#f3f6fb;--ink:#26364b;--muted:#718096}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:13px}
+.container{max-width:1080px;margin:42px auto;padding:0 22px}h1{color:var(--navy);margin:0 0 10px;font-size:30px}
+.eyebrow{color:var(--teal);font-size:11px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase}.muted{color:var(--muted);font-size:14px}
+.panel,.card{background:white;border-radius:12px;padding:25px;box-shadow:0 5px 22px #172b4d0c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
+.card h3{margin:8px 0;color:var(--navy)}.card p{color:var(--muted);font-size:13px;line-height:1.6}
+.btn{display:inline-block;background:var(--teal);color:white;text-decoration:none;border:0;border-radius:6px;padding:10px 15px;font-size:13px;cursor:pointer}
+.btn-light{background:#e7f4f5;color:#08717c}.btn-danger{background:#c94b50}.btn-success{background:#23845d}
+input,select{width:100%;padding:11px;border:1px solid #d7dee8;border-radius:6px;margin:6px 0 15px;font:inherit}
+label{font-weight:600;font-size:13px}.errorlist{color:#b42318;font-size:13px}.messages{list-style:none;padding:0}
+.messages li{background:#e6f5ed;padding:12px;border-radius:7px;margin-bottom:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}th{text-align:left;background:#edf2f8;color:#53647b;padding:13px}
+td{padding:13px;border-top:1px solid #edf0f4}.status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;background:#fff3d6;color:#926500}
+.status.Approved{background:#e1f5e9;color:#24764a}.status.Rejected{background:#fde8e8;color:#a52c35}
+.actions{display:flex;gap:6px}.actions form{margin:0}footer{text-align:center;color:#98a3b3;font-size:11px;padding:35px}
+</style></head><body><header><div class="brand">Smart Internship</div><nav>
+{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'profile' %}">My Profile</a><a href="{% url 'internship_requests' %}">Internship Requests</a>{% if user.is_superuser %}<a href="/admin/">Admin</a>{% endif %}<a href="{% url 'logout' %}">Logout</a>
+{% else %}<a href="{% url 'login' %}">Login</a><a href="{% url 'register' %}">Register</a>{% endif %}
+</nav></header><div class="container">{% if messages %}<ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}{% block content %}{% endblock %}</div><footer>DTI412 · Smart Internship Management System</footer></body></html>

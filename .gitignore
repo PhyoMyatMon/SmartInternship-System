@@ -1,0 +1,1 @@
+venv/\n.venv/\n*.pyc\n__pycache__/\n.env\ndb.sqlite3\n.DS_Store\n
